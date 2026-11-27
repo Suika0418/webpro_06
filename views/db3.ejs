@@ -1,0 +1,19 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>メインディッシュのレシピ</title>
+</head>
+<body>
+  <h2>レシピ一覧</h2>
+  <table border="1">
+    <tr><th>ID</th><th>名前</th><th>おすすめ度</th><th>所要時間</th></tr>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><%= row.name %></td>
+        <td><%= row.recommend %></td>
+        <td><%= row.time %></td></tr>
+      <% } %>
+  </table>
+</body>
+</html>
