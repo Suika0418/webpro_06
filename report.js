@@ -1,0 +1,167 @@
+"use strict";
+
+const express = require("express");
+const app = express();
+
+app.set('view engine', 'ejs');
+app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
+
+let recipe = [
+  {
+    id: 1,
+    name: "ゆで卵入りハンバーグ",
+    recommend: 5,
+    time: 30,
+    protein: 35.4,
+    fat: 45.8,
+    carb: 18.6,
+    image: "/public/images/hamburg.jpg",
+    ingredients: [
+      { name: "合いびき肉", amount: "300g", note: "" },
+      { name: "卵", amount: "2個", note: "ゆで卵にする" },
+      { name: "玉ねぎ", amount: "1/4個", note: "みじん切り" },
+      { name: "パン粉", amount: "大さじ3", note: "" },
+      { name: "牛乳", amount: "大さじ3", note: "" },
+      { name: "塩", amount: "小さじ1/4", note: "" },
+      { name: "こしょう", amount: "少々", note: "" },
+      { name: "薄力粉", amount: "適量", note: "ゆで卵にまぶす" },
+      { name: "サラダ油", amount: "大さじ1", note: "" },
+      { name: "ケチャップ", amount: "大さじ3", note: "ソース用" },
+      { name: "ウスターソース", amount: "大さじ1", note: "ソース用" },
+      { name: "有塩バター", amount: "10g", note: "ソース用" }
+    ],
+    steps: [
+      "卵を6分ゆでる",
+      "ゆで卵を冷水で冷まして殻をむき，薄力粉をまぶす",
+      "玉ねぎをみじん切りにし，レンジで30秒加熱する",
+      "パン粉と牛乳を合わせ，ひき肉などと粘りが出るまで混ぜる",
+      "肉だねを平たくのばし，ゆで卵を包んで形を整える",
+      "焼き色をつけ，ふたをして弱火で蒸し焼きにする",
+      "フライパンを拭き，ソースの材料を煮立ててソースを作る",
+      "盛り付けてソースをかける"
+    ]
+  },
+  {
+    id: 2,
+    name: "唐揚げ",
+    recommend: 5,
+    time: 50,
+    protein: 26.9,
+    fat: 30.1,
+    carb: 24.5,
+    image: "/public/images/karaage.jpg",
+    ingredients: [
+      { name: "鶏もも肉", amount: "1枚（300g）", note: "一口大に切る" },
+      { name: "しょうゆ", amount: "大さじ1", note: "下味用" },
+      { name: "酒", amount: "大さじ1", note: "下味用" },
+      { name: "おろししょうが", amount: "小さじ1/2", note: "下味用" },
+      { name: "おろしにんにく", amount: "小さじ1/2", note: "下味用" },
+      { name: "片栗粉", amount: "大さじ3", note: "" },
+      { name: "薄力粉", amount: "大さじ3", note: "" },
+      { name: "サラダ油", amount: "適量", note: "揚げ油" },
+      { name: "レモン", amount: "1/4個", note: "添える" }
+    ],
+    steps: [
+      "レモンを切り，鶏肉を一口大に切る",
+      "下味の調味料を鶏肉にもみ込み，冷蔵庫で30分おく",
+      "薄力粉と片栗粉をまぶす",
+      "170℃の油で4〜5分揚げ，レモンを添える"
+    ]
+  },
+  {
+    id: 3,
+    name: "チキン南蛮",
+    recommend: 4,
+    time: 20,
+    protein: 30,
+    fat: 49.1,
+    carb: 21.3,
+    image: "/public/images/nanban.jpg",
+    ingredients: [
+      { name: "鶏もも肉", amount: "1枚（250g）", note: "" },
+      { name: "溶き卵", amount: "1個分", note: "" },
+      { name: "薄力粉", amount: "適量", note: "" },
+      { name: "塩こしょう", amount: "少々", note: "" },
+      { name: "サラダ油", amount: "大さじ3", note: "" },
+      { name: "ゆで卵", amount: "1個", note: "タルタルソース用" },
+      { name: "玉ねぎ", amount: "1/4個（50g）", note: "タルタルソース用．みじん切り" },
+      { name: "塩こしょう", amount: "少々", note: "タルタルソース用" },
+      { name: "マヨネーズ", amount: "大さじ3", note: "タルタルソース用" },
+      { name: "レモン汁", amount: "大さじ1", note: "タルタルソース用" },
+      { name: "砂糖", amount: "大さじ2", note: "合わせ調味料" },
+      { name: "酢", amount: "大さじ2", note: "合わせ調味料" },
+      { name: "しょうゆ", amount: "大さじ2", note: "合わせ調味料" }
+    ],
+    steps: [
+      "玉ねぎをみじん切りにして水にさらし，水気を切る",
+      "合わせ調味料を混ぜておく",
+      "ゆで卵をつぶし，タルタルソースを作る",
+      "鶏肉を切って塩こしょうし，薄力粉と溶き卵をつける",
+      "油で両面を揚げ焼きにする",
+      "余分な油を拭き，合わせ調味料をからめる",
+      "盛り付けてタルタルソースをかける"
+    ]
+  },
+  {
+    id: 4,
+    name: "ささみの天かす揚げ",
+    recommend: 4,
+    time: 20,
+    protein: 22.5,
+    fat: 13.2,
+    carb: 10.5,
+    image: "/public/images/sasami.jpg",
+    ingredients: [
+      { name: "ささみ", amount: "4本", note: "筋を取って半分に切る" },
+      { name: "めんつゆ", amount: "大さじ1.5", note: "下味用" },
+      { name: "酒", amount: "大さじ1", note: "下味用" },
+      { name: "マヨネーズ", amount: "大さじ2", note: "" },
+      { name: "片栗粉", amount: "大さじ3", note: "" },
+      { name: "天かす", amount: "適量", note: "" }
+    ],
+    steps: [
+      "ささみの筋を取って半分に切り，下味をもみ込んで30分以上冷やす",
+      "マヨネーズと片栗粉をまぶしてもむ",
+      "天かすを全体にまぶす",
+      "180℃の油で両面をきつね色に揚げる"
+    ]
+  },
+  {
+    id: 5,
+    name: "鮭とほうれん草のポテトグラタン",
+    recommend: 4,
+    time: 40,
+    protein: 18.1,
+    fat: 15.7,
+    carb: 44,
+    image: "/public/images/gratin.jpg",
+    ingredients: [
+      { name: "じゃがいも", amount: "2個", note: "5mm幅に切る" },
+      { name: "玉ねぎ", amount: "1/2個", note: "薄切り" },
+      { name: "ほうれん草", amount: "100g", note: "3cm幅に切る" },
+      { name: "鮭", amount: "1切れ", note: "" },
+      { name: "有塩バター", amount: "5g", note: "鮭を焼く用" },
+      { name: "有塩バター", amount: "10g", note: "" },
+      { name: "薄力粉", amount: "15g", note: "" },
+      { name: "牛乳", amount: "200ml", note: "" },
+      { name: "塩", amount: "少々", note: "" },
+      { name: "ピザ用チーズ", amount: "50g", note: "" },
+      { name: "パセリ（乾燥）", amount: "適量", note: "" },
+      { name: "黒こしょう", amount: "適量", note: "" }
+    ],
+    steps: [
+      "オーブンを200℃に予熱しておく",
+      "玉ねぎを薄切りにする",
+      "じゃがいもを5mm幅に切り，レンジで加熱する",
+      "ほうれん草をゆでて水にさらし，絞って3cm幅に切る",
+      "鮭を両面焼き，ほぐして皮と骨を取る",
+      "玉ねぎを炒め，薄力粉を加えてさらに炒める",
+      "牛乳を加えてとろみをつけ，塩で味を調えて鮭とほうれん草を混ぜる",
+      "耐熱皿にじゃがいもと具を重ねて入れ，チーズをかける",
+      "200℃のオーブンで焼き，パセリと黒こしょうを散らす"
+    ]
+  }
+];
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));
