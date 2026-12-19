@@ -32,9 +32,9 @@ let recipe = [
       { name: "有塩バター", amount: "10g", note: "ソース用" }
     ],
     steps: [
-      "卵を6分ゆでる",
+      "冷蔵庫から出したばかりの卵を6分ゆでる",
       "ゆで卵を冷水で冷まして殻をむき，薄力粉をまぶす",
-      "玉ねぎをみじん切りにし，レンジで30秒加熱する",
+      "玉ねぎをみじん切りにし，600Wのレンジで30秒加熱する",
       "パン粉と牛乳を合わせ，ひき肉などと粘りが出るまで混ぜる",
       "肉だねを平たくのばし，ゆで卵を包んで形を整える",
       "焼き色をつけ，ふたをして弱火で蒸し焼きにする",
@@ -55,18 +55,18 @@ let recipe = [
       { name: "鶏もも肉", amount: "1枚（300g）", note: "一口大に切る" },
       { name: "しょうゆ", amount: "大さじ1", note: "下味用" },
       { name: "酒", amount: "大さじ1", note: "下味用" },
-      { name: "おろししょうが", amount: "小さじ1/2", note: "下味用" },
-      { name: "おろしにんにく", amount: "小さじ1/2", note: "下味用" },
+      { name: "おろししょうが", amount: "2cm", note: "下味用" },
+      { name: "おろしにんにく", amount: "2cm", note: "下味用" },
       { name: "片栗粉", amount: "大さじ3", note: "" },
       { name: "薄力粉", amount: "大さじ3", note: "" },
       { name: "サラダ油", amount: "適量", note: "揚げ油" },
-      { name: "レモン", amount: "1/4個", note: "添える" }
     ],
     steps: [
-      "レモンを切り，鶏肉を一口大に切る",
+      "鶏肉を一口大に切る",
       "下味の調味料を鶏肉にもみ込み，冷蔵庫で30分おく",
       "薄力粉と片栗粉をまぶす",
-      "170℃の油で4〜5分揚げ，レモンを添える"
+      "170℃の油で2分揚げる",
+      "一度唐揚げを油からあげ，190℃の油で２度揚げする"
     ]
   },
   {
@@ -94,7 +94,8 @@ let recipe = [
       { name: "しょうゆ", amount: "大さじ2", note: "合わせ調味料" }
     ],
     steps: [
-      "玉ねぎをみじん切りにして水にさらし，水気を切る",
+      "玉ねぎをみじん切りにして水に10分さらし，水気を切る",
+      "玉ねぎを500Wで30秒ほど加熱する",
       "合わせ調味料を混ぜておく",
       "ゆで卵をつぶし，タルタルソースを作る",
       "鶏肉を切って塩こしょうし，薄力粉と溶き卵をつける",
@@ -141,8 +142,8 @@ let recipe = [
       { name: "玉ねぎ", amount: "100g", note: "薄切り" },
       { name: "ほうれん草", amount: "100~200g", note: "3cm幅に切る" },
       { name: "鮭", amount: "好きな量", note: "" },
-      { name: "有塩バター", amount: "5g", note: "鮭を焼く用" },
-      { name: "有塩バター", amount: "10g", note: "" },
+      { name: "バター", amount: "5g", note: "鮭を焼く用" },
+      { name: "バター", amount: "10g", note: "" },
       { name: "薄力粉", amount: "15g", note: "" },
       { name: "牛乳", amount: "200ml", note: "" },
       { name: "塩", amount: "少々", note: "" },
@@ -167,15 +168,21 @@ app.get("/recipe", (req, res) => {
   res.render('recipe', {data: recipe} );
 });
 
+app.get("/recipe/manage", (req, res) => {
+  res.render('recipe_manage', {data: recipe} );
+});
+
+app.get("/recipe/create", (req, res) => {
+  res.redirect('/public/recipe_new.html');
+});
+
 app.get("/recipe/:number", (req, res) => {
   const number = req.params.number;
   if( number >= recipe.length ) {
     res.status(404).send("そのレシピはありません");
   } else {
     const detail = recipe[ number ];
-    // カロリー（kcal）
     const total = detail.protein * 4 + detail.fat * 9 + detail.carb * 4;
-    // 栄養点数：PFCそれぞれのカロリーの割合（%）と理想の割合（15:25:60）の差を合計し，その半分を100点から引く
     let score = 0;
     if( total > 0 ) {
       let p = detail.protein * 4 / total * 100 - 15;
@@ -184,7 +191,7 @@ app.get("/recipe/:number", (req, res) => {
       if( p < 0 ) p = -p;
       if( f < 0 ) f = -f;
       if( c < 0 ) c = -c;
-      score = Math.floor( 100 - ( p + f + c ) / 2 + 0.5 );   // 四捨五入
+      score = Math.floor( 100 - ( p + f + c ) / 2 + 0.5 );
     }
     res.render('recipe_detail', {
       id: number,
@@ -209,16 +216,15 @@ app.post("/recipe/update/:number", (req, res) => {
   if( number >= recipe.length ) {
     res.status(404).send("そのレシピはありません");
   } else {
-    // 材料：フォームには空の行が必ず3つあるので，ing_name などは必ず配列で届く
     const ingredients = [];
     let i = 0;
     for( let name of req.body.ing_name ) {
-      if( name != "" ) {   // 材料名が空の行は使わない
+      if( name != "" ) {
         ingredients.push( { name: name, amount: req.body.ing_amount[i], note: req.body.ing_note[i] } );
       }
       i += 1;
     }
-    // 手順：これも空の行が必ず3つあるので，必ず配列で届く
+
     const steps = [];
     for( let step of req.body.step ) {
       if( step != "" ) {
@@ -226,7 +232,7 @@ app.post("/recipe/update/:number", (req, res) => {
       }
     }
     recipe[ number ] = {
-      id: recipe[ number ].id,   // id はそのまま
+      id: recipe[ number ].id,
       name: req.body.name,
       recommend: Number( req.body.recommend ),
       time: Number( req.body.time ),
@@ -239,6 +245,55 @@ app.post("/recipe/update/:number", (req, res) => {
     };
     res.redirect( '/recipe/' + number );
   }
+});
+
+app.get("/recipe/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= recipe.length ) {
+    res.status(404).send("そのレシピはありません");
+  } else {
+    recipe.splice( number, 1 );
+    res.redirect('/recipe/manage');
+  }
+});
+
+app.post("/recipe", (req, res) => {
+  let id = 1;
+  for( let row of recipe ) {
+    if( row.id >= id ) {
+      id = row.id + 1;
+    }
+  }
+
+  const ingredients = [];
+  let i = 0;
+  for( let name of req.body.ing_name ) {
+    if( name != "" ) {
+      ingredients.push( { name: name, amount: req.body.ing_amount[i], note: req.body.ing_note[i] } );
+    }
+    i += 1;
+  }
+
+  const steps = [];
+  for( let step of req.body.step ) {
+    if( step != "" ) {
+      steps.push( step );
+    }
+  }
+
+  recipe.push( {
+    id: id,
+    name: req.body.name,
+    recommend: Number( req.body.recommend ),
+    time: Number( req.body.time ),
+    protein: Number( req.body.protein ),
+    fat: Number( req.body.fat ),
+    carb: Number( req.body.carb ),
+    image: req.body.image,
+    ingredients: ingredients,
+    steps: steps
+  } );
+  res.redirect('/recipe/manage');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

@@ -1,0 +1,52 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>新レシピの追加</title>
+</head>
+<body>
+  <h2>新レシピの追加</h2>
+  <form action="/recipe" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">料理名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr><td><label for="recommend">おすすめ度（1〜5）</label></td><td><input type="number" name="recommend" id="recommend" required></td></tr>
+      <tr><td><label for="time">所要時間（分）</label></td><td><input type="number" name="time" id="time" required></td></tr>
+      <tr><td><label for="protein">たんぱく質（g）</label></td><td><input type="text" name="protein" id="protein" required></td></tr>
+      <tr><td><label for="fat">脂質（g）</label></td><td><input type="text" name="fat" id="fat" required></td></tr>
+      <tr><td><label for="carb">炭水化物（g）</label></td><td><input type="text" name="carb" id="carb" required></td></tr>
+      <tr><td><label for="image">写真</label></td><td><input type="text" name="image" id="image"></td></tr>
+    </table>
+
+    <h2>材料</h2>
+    <p>使わない行は空のままにしてください．</p>
+    <table>
+      <tr><th>材料名</th><th>分量</th><th>補足</th></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+    </table>
+
+    <h2>作り方</h2>
+    <p>1つの欄に1つの手順を書いてください．使わない欄は空のままにしてください．</p>
+    <table>
+      <tr><td>1.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>2.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>3.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>4.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>5.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>6.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>7.</td><td><input type="text" name="step"></td></tr>
+      <tr><td>8.</td><td><input type="text" name="step"></td></tr>
+    </table>
+
+    <p><input type="submit" value="完了"></p>
+  </form>
+  <a href="/recipe/manage">戻る</a>
+</body>
+</html>
