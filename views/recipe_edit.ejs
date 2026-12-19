@@ -1,0 +1,54 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/recipe/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>料理名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>おすすめ度（1〜5）</td><td><input type="number" name="recommend" value="<%= data.recommend %>" required></td></tr>
+      <tr><td>所要時間（分）</td><td><input type="number" name="time" value="<%= data.time %>" required></td></tr>
+      <tr><td>たんぱく質（g）</td><td><input type="text" name="protein" value="<%= data.protein %>" required></td></tr>
+      <tr><td>脂質（g）</td><td><input type="text" name="fat" value="<%= data.fat %>" required></td></tr>
+      <tr><td>炭水化物（g）</td><td><input type="text" name="carb" value="<%= data.carb %>" required></td></tr>
+      <tr><td>写真</td><td><input type="text" name="image" value="<%= data.image %>"></td></tr>
+    </table>
+
+    <h2>材料</h2>
+    <p>使わない行は材料名を空にしてください．</p>
+    <table>
+      <tr><th>材料名</th><th>分量</th><th>補足</th></tr>
+      <% for( let item of data.ingredients ) { %>
+        <tr>
+          <td><input type="text" name="ing_name" value="<%= item.name %>"></td>
+          <td><input type="text" name="ing_amount" value="<%= item.amount %>"></td>
+          <td><input type="text" name="ing_note" value="<%= item.note %>"></td>
+        </tr>
+      <% } %>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+      <tr><td><input type="text" name="ing_name"></td><td><input type="text" name="ing_amount"></td><td><input type="text" name="ing_note"></td></tr>
+    </table>
+
+    <h2>作り方</h2>
+    <p>1つの欄に1つの手順を書いてください．使わない欄は空にしてください．</p>
+    <table>
+      <% let number = 1 %>
+      <% for( let step of data.steps ) { %>
+        <tr><td><%= number %>.</td><td><input type="text" name="step" value="<%= step %>"></td></tr>
+        <% number += 1 %>
+      <% } %>
+      <tr><td></td><td><input type="text" name="step"></td></tr>
+      <tr><td></td><td><input type="text" name="step"></td></tr>
+      <tr><td></td><td><input type="text" name="step"></td></tr>
+    </table>
+
+    <p><input type="submit" value="完了"></p>
+  </form>
+  <a href="/recipe/<%= id %>">戻る</a>
+</body>
+</html>

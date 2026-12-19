@@ -167,33 +167,78 @@ app.get("/recipe", (req, res) => {
   res.render('recipe', {data: recipe} );
 });
 
-function calcCalorie( r ) {
-  return r.protein * 4 + r.fat * 9 + r.carb * 4;
-}
-
-function calcScore( r ) {
-  const total = calcCalorie( r );
-  if( total === 0 ) return 0;
-  const p = r.protein * 4 / total * 100;
-  const f = r.fat * 9 / total * 100;
-  const c = r.carb * 4 / total * 100;
-  const diff = Math.abs( p - 15 ) + Math.abs( f - 25 ) + Math.abs( c - 60 );
-  return Math.round( 100 - diff / 2 );
-}
-
 app.get("/recipe/:number", (req, res) => {
   const number = req.params.number;
-  const detail = recipe[ number ];
-  if( !detail ) {
+  if( number >= recipe.length ) {
     res.status(404).send("そのレシピはありません");
-    return;
+  } else {
+    const detail = recipe[ number ];
+    // カロリー（kcal）
+    const total = detail.protein * 4 + detail.fat * 9 + detail.carb * 4;
+    // 栄養点数：PFCそれぞれのカロリーの割合（%）と理想の割合（15:25:60）の差を合計し，その半分を100点から引く
+    let score = 0;
+    if( total > 0 ) {
+      let p = detail.protein * 4 / total * 100 - 15;
+      let f = detail.fat * 9 / total * 100 - 25;
+      let c = detail.carb * 4 / total * 100 - 60;
+      if( p < 0 ) p = -p;
+      if( f < 0 ) f = -f;
+      if( c < 0 ) c = -c;
+      score = Math.floor( 100 - ( p + f + c ) / 2 + 0.5 );   // 四捨五入
+    }
+    res.render('recipe_detail', {
+      id: number,
+      data: detail,
+      calorie: Math.floor( total + 0.5 ),
+      score: score
+    });
   }
-  res.render('recipe_detail', {
-    id: number,
-    data: detail,
-    calorie: Math.round( calcCalorie( detail ) ),
-    score: calcScore( detail )
-  });
+});
+
+app.get("/recipe/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= recipe.length ) {
+    res.status(404).send("そのレシピはありません");
+  } else {
+    res.render('recipe_edit', {id: number, data: recipe[ number ]} );
+  }
+});
+
+app.post("/recipe/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= recipe.length ) {
+    res.status(404).send("そのレシピはありません");
+  } else {
+    // 材料：フォームには空の行が必ず3つあるので，ing_name などは必ず配列で届く
+    const ingredients = [];
+    let i = 0;
+    for( let name of req.body.ing_name ) {
+      if( name != "" ) {   // 材料名が空の行は使わない
+        ingredients.push( { name: name, amount: req.body.ing_amount[i], note: req.body.ing_note[i] } );
+      }
+      i += 1;
+    }
+    // 手順：これも空の行が必ず3つあるので，必ず配列で届く
+    const steps = [];
+    for( let step of req.body.step ) {
+      if( step != "" ) {
+        steps.push( step );
+      }
+    }
+    recipe[ number ] = {
+      id: recipe[ number ].id,   // id はそのまま
+      name: req.body.name,
+      recommend: Number( req.body.recommend ),
+      time: Number( req.body.time ),
+      protein: Number( req.body.protein ),
+      fat: Number( req.body.fat ),
+      carb: Number( req.body.carb ),
+      image: req.body.image,
+      ingredients: ingredients,
+      steps: steps
+    };
+    res.redirect( '/recipe/' + number );
+  }
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

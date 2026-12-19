@@ -13,7 +13,7 @@
       <tr>
         <td><%= row.id %></td>
         <td><a href="/recipe/<%= number %>"><%= row.name %></a></td>
-        <td><%= "★".repeat( row.recommend ) %></td>
+        <td><%= "★★★★★".slice( 0, row.recommend ) %></td>
         <td><%= row.time %>分</td>
       </tr>
       <% number += 1 %>
