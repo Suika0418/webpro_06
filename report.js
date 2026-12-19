@@ -164,4 +164,8 @@ let recipe = [
   }
 ];
 
+app.get("/recipe", (req, res) => {
+  res.render('recipe', {data: recipe} );
+});
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

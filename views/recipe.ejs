@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>おすすめレシピ</title>
+</head>
+<body>
+  <h2>おすすめレシピ一覧</h2>
+  <table>
+    <tr><th>番号</th><th>料理名</th><th>おすすめ度</th><th>所要時間</th></tr>
+    <% let number = 0 %>
+    <% for( let row of data ) { %>
+      <tr>
+        <td><%= row.id %></td>
+        <td><a href="/recipe/<%= number %>"><%= row.name %></a></td>
+        <td><%= "★".repeat( row.recommend ) %></td>
+        <td><%= row.time %>分</td>
+      </tr>
+      <% number += 1 %>
+    <% } %>
+  </table>
+  <a href="/recipe/manage">編集</a>
+</body>
+</html>
