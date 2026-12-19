@@ -11,7 +11,7 @@ let recipe = [
   {
     id: 1,
     name: "ゆで卵入りハンバーグ",
-    recommend: 5,
+    recommend: 4,
     time: 30,
     protein: 35.4,
     fat: 45.8,
@@ -45,7 +45,7 @@ let recipe = [
   {
     id: 2,
     name: "唐揚げ",
-    recommend: 5,
+    recommend: 4,
     time: 50,
     protein: 26.9,
     fat: 30.1,
@@ -72,7 +72,7 @@ let recipe = [
   {
     id: 3,
     name: "チキン南蛮",
-    recommend: 4,
+    recommend: 3,
     time: 20,
     protein: 30,
     fat: 49.1,
@@ -106,7 +106,7 @@ let recipe = [
   {
     id: 4,
     name: "ささみの天かす揚げ",
-    recommend: 4,
+    recommend: 5,
     time: 20,
     protein: 22.5,
     fat: 13.2,
@@ -121,8 +121,8 @@ let recipe = [
       { name: "天かす", amount: "適量", note: "" }
     ],
     steps: [
-      "ささみの筋を取って半分に切り，下味をもみ込んで30分以上冷やす",
-      "マヨネーズと片栗粉をまぶしてもむ",
+      "ささみの筋を取って半分に切り，下味と一緒にビニール袋に入れてもみ込んで30分以上冷蔵庫にぶち込む",
+      "マヨネーズと片栗粉をそのビニール袋に入れもむ",
       "天かすを全体にまぶす",
       "180℃の油で両面をきつね色に揚げる"
     ]
@@ -130,17 +130,17 @@ let recipe = [
   {
     id: 5,
     name: "鮭とほうれん草のポテトグラタン",
-    recommend: 4,
+    recommend: 3,
     time: 40,
     protein: 18.1,
     fat: 15.7,
     carb: 44,
     image: "/public/images/gratin.jpg",
     ingredients: [
-      { name: "じゃがいも", amount: "2個", note: "5mm幅に切る" },
-      { name: "玉ねぎ", amount: "1/2個", note: "薄切り" },
-      { name: "ほうれん草", amount: "100g", note: "3cm幅に切る" },
-      { name: "鮭", amount: "1切れ", note: "" },
+      { name: "じゃがいも", amount: "2個ぐらい", note: "5mm幅に切る" },
+      { name: "玉ねぎ", amount: "100g", note: "薄切り" },
+      { name: "ほうれん草", amount: "100~200g", note: "3cm幅に切る" },
+      { name: "鮭", amount: "好きな量", note: "" },
       { name: "有塩バター", amount: "5g", note: "鮭を焼く用" },
       { name: "有塩バター", amount: "10g", note: "" },
       { name: "薄力粉", amount: "15g", note: "" },
@@ -151,10 +151,9 @@ let recipe = [
       { name: "黒こしょう", amount: "適量", note: "" }
     ],
     steps: [
-      "オーブンを200℃に予熱しておく",
       "玉ねぎを薄切りにする",
-      "じゃがいもを5mm幅に切り，レンジで加熱する",
-      "ほうれん草をゆでて水にさらし，絞って3cm幅に切る",
+      "じゃがいもを5mm幅に切り，レンジで柔らかくなるまで加熱する",
+      "ほうれん草を綺麗な色になるまでゆでて水にさらし，絞って3cm幅に切る",
       "鮭を両面焼き，ほぐして皮と骨を取る",
       "玉ねぎを炒め，薄力粉を加えてさらに炒める",
       "牛乳を加えてとろみをつけ，塩で味を調えて鮭とほうれん草を混ぜる",
@@ -166,6 +165,35 @@ let recipe = [
 
 app.get("/recipe", (req, res) => {
   res.render('recipe', {data: recipe} );
+});
+
+function calcCalorie( r ) {
+  return r.protein * 4 + r.fat * 9 + r.carb * 4;
+}
+
+function calcScore( r ) {
+  const total = calcCalorie( r );
+  if( total === 0 ) return 0;
+  const p = r.protein * 4 / total * 100;
+  const f = r.fat * 9 / total * 100;
+  const c = r.carb * 4 / total * 100;
+  const diff = Math.abs( p - 15 ) + Math.abs( f - 25 ) + Math.abs( c - 60 );
+  return Math.round( 100 - diff / 2 );
+}
+
+app.get("/recipe/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = recipe[ number ];
+  if( !detail ) {
+    res.status(404).send("そのレシピはありません");
+    return;
+  }
+  res.render('recipe_detail', {
+    id: number,
+    data: detail,
+    calorie: Math.round( calcCalorie( detail ) ),
+    score: calcScore( detail )
+  });
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
