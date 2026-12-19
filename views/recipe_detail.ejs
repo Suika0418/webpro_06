@@ -1,0 +1,39 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %></h2>
+  <img src="<%= data.image %>" alt="<%= data.name %>の写真" width="400">
+
+  <p>おすすめ度：<%= "★".repeat( data.recommend ) %>　所要時間：<%= data.time %>分</p>
+
+  <h3>栄養</h3>
+  <p>カロリー：<%= calorie %>kcal　栄養点数：<%= score %>点（100点満点）</p>
+  <p>たんぱく質：<%= data.protein %>g　脂質：<%= data.fat %>g　炭水化物：<%= data.carb %>g</p>
+
+  <h3>材料</h3>
+  <table>
+    <tr><th>材料名</th><th>分量</th><th>補足</th></tr>
+    <% for( let item of data.ingredients ) { %>
+      <tr>
+        <td><%= item.name %></td>
+        <td><%= item.amount %></td>
+        <td><%= item.note %></td>
+      </tr>
+    <% } %>
+  </table>
+
+  <h3>作り方</h3>
+  <ol>
+    <% for( let step of data.steps ) { %>
+      <li><%= step %></li>
+    <% } %>
+  </ol>
+
+  <a href="/recipe/edit/<%= id %>">編集</a>
+  <a href="/recipe">戻る</a>
+</body>
+</html>
