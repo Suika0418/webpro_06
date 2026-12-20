@@ -1,0 +1,52 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ホラーゲームの追加</title>
+</head>
+<body>
+  <h2>ホラーゲームの追加</h2>
+  <form action="/horror" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="name">ゲーム名</label></td><td><input type="text" name="name" id="name" required></td></tr>
+      <tr>
+        <td>おすすめの楽しみ方</td>
+        <td>
+          <input type="radio" name="watch" id="jikkyo" value="実況" required>
+          <label for="jikkyo">実況</label>
+          <input type="radio" name="watch" id="jibun" value="自分" required>
+          <label for="jibun">自分</label>
+        </td>
+      </tr>
+      <tr><td><label for="story">あらすじ</label></td><td><input type="text" name="story" id="story" required></td></tr>
+      <tr><td><label for="cost">値段（円．現行の最安値．無料なら0）</label></td><td><input type="number" name="cost" id="cost" required></td></tr>
+    </table>
+
+    <h2>遊べる媒体</h2>
+    <p>1行に1つの媒体を書いてください．使わない行は空のままで大丈夫です．</p>
+    <table>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+    </table>
+
+    <h2>この楽しみ方を勧める理由</h2>
+    <p>1行に1つの理由を書いてください．使わない行は空のままで大丈夫です．</p>
+    <table>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+    </table>
+
+    <p>
+      <input type="submit" value="完了">
+      <a href="/horror/manage">戻る</a>
+    </p>
+  </form>
+</body>
+</html>

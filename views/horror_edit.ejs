@@ -1,0 +1,59 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/horror/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>ゲーム名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr>
+        <td>おすすめの楽しみ方</td>
+        <td>
+          <input type="radio" name="watch" id="jikkyo" value="実況" required>
+          <label for="jikkyo">実況</label>
+          <input type="radio" name="watch" id="jibun" value="自分" required>
+          <label for="jibun">自分</label>
+          <% if( data.watch ) { %>
+            （今は「実況」）
+          <% } else { %>
+            （今は「自分」）
+          <% } %>
+        </td>
+      </tr>
+      <tr><td>あらすじ</td><td><input type="text" name="story" value="<%= data.story %>" required></td></tr>
+      <tr><td>値段（円．現行の最安値．無料なら0）</td><td><input type="number" name="cost" value="<%= data.cost %>" required></td></tr>
+    </table>
+
+    <h2>遊べる媒体</h2>
+    <p>使わない行は空にしてください．</p>
+    <table>
+      <% for( let platform of data.platforms ) { %>
+        <tr><td><input type="text" name="platform" value="<%= platform %>"></td></tr>
+      <% } %>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+      <tr><td><input type="text" name="platform"></td></tr>
+    </table>
+
+    <h2>この楽しみ方を勧める理由</h2>
+    <p>使わない行は空にしてください．</p>
+    <table>
+      <% for( let reason of data.explain ) { %>
+        <tr><td><input type="text" name="explain" value="<%= reason %>"></td></tr>
+      <% } %>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+      <tr><td><input type="text" name="explain"></td></tr>
+    </table>
+
+    <p>
+      <input type="submit" value="完了">
+      <a href="/horror/<%= id %>">戻る</a>
+    </p>
+  </form>
+</body>
+</html>

@@ -164,6 +164,54 @@ let recipe = [
   }
 ];
 
+let horror = [
+  {
+    id: 1,
+    name: "SIREN",
+    watch: true,
+    story: "2003年8月3日午前0時に赤い海とサイレンとともに「異界」へ隔離された寒村・羽生蛇村を舞台に、人であり続けようとする人々の群像劇",
+    cost: 1100,
+    platforms: ["PS2", "PS3", "PS4", "PS5"],
+    explain: ["プレイステーションでしか遊べない", "信じられないレベルで攻略が難しい", "操作性も悪い", "だが内容は本当にアツくてジャンプみたいに面白いから知ってほしい", "余談だが8/3は筆者の弟の誕生日で，SIREN2の出演俳優が筆者の地元で蕎麦屋を営んでいる"]
+  },
+  {
+    id: 2,
+    name: "Mouthwashing",
+    watch: true,
+    story: "宇宙で難破船に取り残された5人のクルーが極限状態の中で真実と狂気に迫っていく",
+    cost: 1500,
+    platforms: ["PC", "PS5", "PS4", "Switch", "Xbox"],
+    explain: ["途中絵面がグロすぎてやってられないかも", "キャラとストーリーがとてもいいので，早く履修して沼に浸かろう"]
+  },
+  {
+    id: 3,
+    name: "Poppy Playtime",
+    watch: true,
+    story: "かつての従業員が，突然閉鎖されたおもちゃ工場に戻り，そこで起きたことの真相を探る．",
+    cost: 8470,
+    platforms: ["PC", "Switch", "PS5", "スマホ"],
+    explain: ["現在の最新チャプターに辿り着くまで，お金も時間もかかる", "早く履修して最終章への期待を膨らませよう"]
+  },
+  {
+    id: 4,
+    name: "夜廻",
+    watch: false,
+    story: "行方不明になった愛犬ポロとおねえちゃんを探すため、幼い少女が怪異の潜む夜の街を懐中電灯ひとつで歩き回る",
+    cost: 2000,
+    platforms: ["PC", "Switch", "PS5"],
+    explain: ["絵がものすごく綺麗，水彩画みたい", "怖すぎず，入手アイテムも可愛い"]
+  },
+  {
+    id: 5,
+    name: "Ib",
+    watch: true,
+    story: "両親と「ゲルテナ展」を訪れた9歳の少女イヴが、美術館の異変をきっかけに奇妙な異世界へ迷い込み、謎解きや探索をしながら脱出を目指す",
+    cost: 2050,
+    platforms: ["PC", "Switch", "PS4", "PS5"],
+    explain: ["古いゲームなので最新ゲームを慣れ親しんでる身からすると，操作性やグラフィックに物足りなさを感じるかも", "ストーリーやキャラが人気なので，早いとこ履修して沼に浸かった方がいい"]
+  }
+];
+
 app.get("/recipe", (req, res) => {
   res.render('recipe', {data: recipe} );
 });
@@ -294,6 +342,122 @@ app.post("/recipe", (req, res) => {
     steps: steps
   } );
   res.redirect('/recipe/manage');
+});
+
+app.get("/horror", (req, res) => {
+  res.render('horror', {data: horror} );
+});
+
+app.get("/horror/manage", (req, res) => {
+  res.render('horror_manage', {data: horror} );
+});
+
+app.get("/horror/create", (req, res) => {
+  res.redirect('/public/horror_new.html');
+});
+
+app.get("/horror/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= horror.length ) {
+    res.status(404).send("そのゲームはありません");
+  } else {
+    res.render('horror_detail', {id: number, data: horror[ number ]} );
+  }
+});
+
+app.get("/horror/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= horror.length ) {
+    res.status(404).send("そのゲームはありません");
+  } else {
+    res.render('horror_edit', {id: number, data: horror[ number ]} );
+  }
+});
+
+app.post("/horror/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= horror.length ) {
+    res.status(404).send("そのゲームはありません");
+  } else {
+    let watch = false;
+    if( req.body.watch == "実況" ) {
+      watch = true;
+    }
+
+    const platforms = [];
+    for( let platform of req.body.platform ) {
+      if( platform != "" ) {
+        platforms.push( platform );
+      }
+    }
+
+    const explain = [];
+    for( let reason of req.body.explain ) {
+      if( reason != "" ) {
+        explain.push( reason );
+      }
+    }
+
+    horror[ number ] = {
+      id: horror[ number ].id,
+      name: req.body.name,
+      watch: watch,
+      story: req.body.story,
+      cost: Number( req.body.cost ),
+      platforms: platforms,
+      explain: explain
+    };
+    res.redirect( '/horror/' + number );
+  }
+});
+
+app.get("/horror/delete/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= horror.length ) {
+    res.status(404).send("そのゲームはありません");
+  } else {
+    horror.splice( number, 1 );
+    res.redirect('/horror/manage');
+  }
+});
+
+app.post("/horror", (req, res) => {
+  let id = 1;
+  for( let row of horror ) {
+    if( row.id >= id ) {
+      id = row.id + 1;
+    }
+  }
+
+  let watch = false;
+  if( req.body.watch == "実況" ) {
+    watch = true;
+  }
+
+  const platforms = [];
+  for( let platform of req.body.platform ) {
+    if( platform != "" ) {
+      platforms.push( platform );
+    }
+  }
+
+  const explain = [];
+  for( let reason of req.body.explain ) {
+    if( reason != "" ) {
+      explain.push( reason );
+    }
+  }
+
+  horror.push( {
+    id: id,
+    name: req.body.name,
+    watch: watch,
+    story: req.body.story,
+    cost: Number( req.body.cost ),
+    platforms: platforms,
+    explain: explain
+  } );
+  res.redirect('/horror/manage');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));

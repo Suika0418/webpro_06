@@ -1,0 +1,45 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %></h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <% if( data.watch ) { %>
+      <tr><td>おすすめの楽しみ方</td><td>実況</td></tr>
+    <% } else { %>
+      <tr><td>おすすめの楽しみ方</td><td>自分</td></tr>
+    <% } %>
+    <tr><td>あらすじ</td><td><%= data.story %></td></tr>
+    <% if( data.cost == 0 ) { %>
+      <tr><td>値段（現行の最安値）</td><td>無料</td></tr>
+    <% } else { %>
+      <tr><td>値段（現行の最安値）</td><td><%= data.cost %>円</td></tr>
+    <% } %>
+  </table>
+
+  <h2>遊べる媒体</h2>
+  <table>
+    <% for( let platform of data.platforms ) { %>
+      <tr><td><%= platform %></td></tr>
+    <% } %>
+  </table>
+
+  <h2>この楽しみ方を勧める理由</h2>
+  <table>
+    <% let count = 1 %>
+    <% for( let reason of data.explain ) { %>
+      <tr><td><%= count %></td><td><%= reason %></td></tr>
+      <% count += 1 %>
+    <% } %>
+  </table>
+
+  <p>
+    <a href="/horror/edit/<%= id %>">編集</a>
+    <a href="/horror">戻る</a>
+  </p>
+</body>
+</html>
