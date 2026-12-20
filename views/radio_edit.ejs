@@ -1,0 +1,39 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/radio/update/<%= id %>" method="POST">
+    <input type="hidden" name="year" value="<%= year %>">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>コンビ名</td><td><input type="text" name="name" value="<%= data.name %>" required></td></tr>
+      <tr><td>ボケの名前</td><td><input type="text" name="boke" value="<%= data.boke %>"></td></tr>
+      <tr><td>ツッコミの名前</td><td><input type="text" name="tsukkomi" value="<%= data.tsukkomi %>"></td></tr>
+      <tr><td>筆者の個人的感想</td><td><input type="text" name="tips" value="<%= data.tips %>"></td></tr>
+    </table>
+    <p><input type="submit" value="保存"></p>
+  </form>
+
+  <h2>ラジオ番組</h2>
+  <table>
+    <tr><th>ラジオの名前</th><th>ラジオ局</th><th>削除</th></tr>
+    <% let index = 0 %>
+    <% for( let program of data.programs ) { %>
+      <tr>
+        <td><%= program.title %></td>
+        <td><%= program.broadcast %></td>
+        <td><a href="/radio/<%= id %>/program/delete/<%= index %>?year=<%= year %>">削除</a></td>
+      </tr>
+      <% index += 1 %>
+    <% } %>
+  </table>
+  <p>
+    <a href="/radio/<%= id %>/program/create?year=<%= year %>">追加</a>
+    <a href="/radio/<%= id %>?year=<%= year %>">戻る</a>
+  </p>
+</body>
+</html>

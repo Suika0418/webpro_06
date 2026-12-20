@@ -1,0 +1,49 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>のラジオ番組の追加</title>
+</head>
+<body>
+  <h2><%= data.name %>のラジオ番組の追加</h2>
+  <form action="/radio/<%= id %>/program" method="POST">
+    <input type="hidden" name="year" value="<%= year %>">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td><label for="title">ラジオの名前</label></td><td><input type="text" name="title" id="title" required></td></tr>
+      <tr><td><label for="broadcast">ラジオ局名</label></td><td><input type="text" name="broadcast" id="broadcast" required></td></tr>
+    </table>
+
+    <h2>聴取方法</h2>
+    <p>1行に1つの聴き方を書いてください．費用は千葉県から聞くときの月額（円）で，無料なら0です．使わない行は名前を空にしてください．</p>
+    <table>
+      <tr><th>聴取方法や配信サービスの名前</th><th>費用（月額・円）</th></tr>
+      <tr>
+        <td><input type="text" name="listen_name"></td>
+        <td><input type="number" name="listen_cost"></td>
+      </tr>
+      <tr>
+        <td><input type="text" name="listen_name"></td>
+        <td><input type="number" name="listen_cost"></td>
+      </tr>
+      <tr>
+        <td><input type="text" name="listen_name"></td>
+        <td><input type="number" name="listen_cost"></td>
+      </tr>
+      <tr>
+        <td><input type="text" name="listen_name"></td>
+        <td><input type="number" name="listen_cost"></td>
+      </tr>
+      <tr>
+        <td><input type="text" name="listen_name"></td>
+        <td><input type="number" name="listen_cost"></td>
+      </tr>
+    </table>
+
+    <p>
+      <input type="submit" value="完了">
+      <a href="/radio/edit/<%= id %>?year=<%= year %>">戻る</a>
+    </p>
+  </form>
+</body>
+</html>

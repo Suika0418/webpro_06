@@ -644,6 +644,59 @@ app.get("/radio", (req, res) => {
   res.render('radio', {data: years} );
 });
 
+app.get("/radio/manage", (req, res) => {
+  res.render('radio_manage', {data: years} );
+});
+
+app.get("/radio/year/create", (req, res) => {
+  res.redirect('/public/radio_year_new.html');
+});
+
+app.post("/radio/year", (req, res) => {
+  const year = Number( req.body.year );
+  let found = false;
+  let pos = 0;
+  for( let y of years ) {
+    if( y == year ) {
+      found = true;
+    }
+    if( y < year ) {
+      pos += 1;
+    }
+  }
+  if( found == false ) {
+    years.splice( pos, 0, year );
+  }
+  res.redirect('/radio/manage');
+});
+
+app.get("/radio/year/delete/:year", (req, res) => {
+  const year = Number( req.params.year );
+  const newYears = [];
+  for( let y of years ) {
+    if( y != year ) {
+      newYears.push( y );
+    }
+  }
+  years = newYears;
+
+  const newRadio = [];
+  for( let row of radio ) {
+    const newDetail = [];
+    for( let d of row.detail ) {
+      if( d.year != year ) {
+        newDetail.push( d );
+      }
+    }
+    row.detail = newDetail;
+    if( newDetail.length > 0 ) {
+      newRadio.push( row );
+    }
+  }
+  radio = newRadio;
+  res.redirect('/radio/manage');
+});
+
 app.get("/radio/year/:year", (req, res) => {
   const year = Number( req.params.year );
   let found = false;
@@ -681,6 +734,178 @@ app.get("/radio/:number", (req, res) => {
     res.status(404).send("そのコンビはありません");
   } else {
     res.render('radio_detail', {id: number, year: req.query.year, data: radio[ number ]} );
+  }
+});
+
+app.get("/radio/year/:year/manage", (req, res) => {
+  const year = Number( req.params.year );
+  let found = false;
+  for( let y of years ) {
+    if( y == year ) {
+      found = true;
+    }
+  }
+  if( found == false ) {
+    res.status(404).send("その年のデータはありません");
+  } else {
+    const list = [];
+    let number = 0;
+    for( let row of radio ) {
+      for( let d of row.detail ) {
+        if( d.year == year ) {
+          let pos = 0;
+          for( let item of list ) {
+            if( item.rank <= d.rank ) {
+              pos += 1;
+            }
+          }
+          list.splice( pos, 0, {number: number, rank: d.rank, data: row} );
+        }
+      }
+      number += 1;
+    }
+    res.render('radio_year_manage', {year: year, data: list} );
+  }
+});
+
+app.get("/radio/year/:year/create", (req, res) => {
+  const year = Number( req.params.year );
+  let found = false;
+  for( let y of years ) {
+    if( y == year ) {
+      found = true;
+    }
+  }
+  if( found == false ) {
+    res.status(404).send("その年のデータはありません");
+  } else {
+    res.render('radio_combo_new', {year: year} );
+  }
+});
+
+app.post("/radio/year/:year", (req, res) => {
+  const year = Number( req.params.year );
+  let found = false;
+  for( let y of years ) {
+    if( y == year ) {
+      found = true;
+    }
+  }
+  if( found == false ) {
+    res.status(404).send("その年のデータはありません");
+  } else {
+    let same = false;
+    for( let row of radio ) {
+      if( row.name == req.body.name ) {
+        row.detail.push( {year: year, rank: Number( req.body.rank )} );
+        same = true;
+      }
+    }
+    if( same == false ) {
+      let id = 1;
+      for( let row of radio ) {
+        if( row.id >= id ) {
+          id = row.id + 1;
+        }
+      }
+      radio.push( {
+        id: id,
+        name: req.body.name,
+        boke: req.body.boke,
+        tsukkomi: req.body.tsukkomi,
+        detail: [ {year: year, rank: Number( req.body.rank )} ],
+        programs: [],
+        tips: req.body.tips
+      } );
+    }
+    res.redirect('/radio/year/' + year + '/manage');
+  }
+});
+
+app.get("/radio/year/:year/delete/:number", (req, res) => {
+  const year = Number( req.params.year );
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    const newDetail = [];
+    for( let d of radio[ number ].detail ) {
+      if( d.year != year ) {
+        newDetail.push( d );
+      }
+    }
+    if( newDetail.length == 0 ) {
+      radio.splice( number, 1 );
+    } else {
+      radio[ number ].detail = newDetail;
+    }
+    res.redirect('/radio/year/' + year + '/manage');
+  }
+});
+
+app.get("/radio/edit/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    res.render('radio_edit', {id: number, year: req.query.year, data: radio[ number ]} );
+  }
+});
+
+app.post("/radio/update/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    radio[ number ].name = req.body.name;
+    radio[ number ].boke = req.body.boke;
+    radio[ number ].tsukkomi = req.body.tsukkomi;
+    radio[ number ].tips = req.body.tips;
+    res.redirect('/radio/edit/' + number + '?year=' + req.body.year);
+  }
+});
+
+app.get("/radio/:number/program/create", (req, res) => {
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    res.render('radio_program_new', {id: number, year: req.query.year, data: radio[ number ]} );
+  }
+});
+
+app.post("/radio/:number/program", (req, res) => {
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    const listen = [];
+    let i = 0;
+    for( let name of req.body.listen_name ) {
+      if( name != "" ) {
+        listen.push( {name: name, cost: Number( req.body.listen_cost[i] )} );
+      }
+      i += 1;
+    }
+    radio[ number ].programs.push( {
+      title: req.body.title,
+      broadcast: req.body.broadcast,
+      listen: listen
+    } );
+    res.redirect('/radio/edit/' + number + '?year=' + req.body.year);
+  }
+});
+
+app.get("/radio/:number/program/delete/:index", (req, res) => {
+  const number = req.params.number;
+  const index = req.params.index;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else if( index >= radio[ number ].programs.length ) {
+    res.status(404).send("そのラジオはありません");
+  } else {
+    radio[ number ].programs.splice( index, 1 );
+    res.redirect('/radio/edit/' + number + '?year=' + req.query.year);
   }
 });
 

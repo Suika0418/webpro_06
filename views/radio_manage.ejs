@@ -1,0 +1,24 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>M-1ファイナリストのラジオの編集</title>
+</head>
+<body>
+  <h2>決勝開催年の編集</h2>
+  <p>年を削除すると，その年にしか出ていないコンビのデータも消えます．</p>
+  <table>
+    <tr><th>決勝開催年</th><th>削除</th></tr>
+    <% for( let year of data ) { %>
+      <tr>
+        <td><%= year %>年</td>
+        <td><a href="/radio/year/delete/<%= year %>">削除</a></td>
+      </tr>
+    <% } %>
+  </table>
+  <p>
+    <a href="/radio/year/create">追加</a>
+    <a href="/radio">戻る</a>
+  </p>
+</body>
+</html>

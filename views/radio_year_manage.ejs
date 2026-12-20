@@ -1,0 +1,29 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= year %>年のファイナリストの編集</title>
+</head>
+<body>
+  <h2><%= year %>年のファイナリストの編集</h2>
+  <p>コンビを削除すると，そのコンビから<%= year %>年の記録が消えます．他の年に出ていなければ，コンビのデータごと消えます．</p>
+  <table>
+    <tr><th>最終順位</th><th>コンビ名</th><th>削除</th></tr>
+    <% for( let row of data ) { %>
+      <tr>
+        <% if( row.rank == 0 ) { %>
+          <td>未定</td>
+        <% } else { %>
+          <td><%= row.rank %>位</td>
+        <% } %>
+        <td><%= row.data.name %></td>
+        <td><a href="/radio/year/<%= year %>/delete/<%= row.number %>">削除</a></td>
+      </tr>
+    <% } %>
+  </table>
+  <p>
+    <a href="/radio/year/<%= year %>/create">追加</a>
+    <a href="/radio/year/<%= year %>">戻る</a>
+  </p>
+</body>
+</html>
