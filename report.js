@@ -662,7 +662,7 @@ app.get("/radio/year/:year", (req, res) => {
         if( d.year == year ) {
           let pos = 0;
           for( let item of list ) {
-            if( item.rank < d.rank ) {
+            if( item.rank <= d.rank ) {
               pos += 1;
             }
           }

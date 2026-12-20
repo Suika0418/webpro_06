@@ -1,0 +1,40 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>のラジオ</title>
+</head>
+<body>
+  <h2><%= data.name %></h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ボケ</td><td><%= data.boke %></td></tr>
+    <tr><td>ツッコミ</td><td><%= data.tsukkomi %></td></tr>
+    <tr><td>筆者の個人的感想</td><td><%= data.tips %></td></tr>
+  </table>
+
+  <% for( let program of data.programs ) { %>
+    <h2><%= program.title %></h2>
+    <p>ラジオ局：<%= program.broadcast %></p>
+    <table>
+      <tr><th>聴取方法</th><th>費用（千葉県から聞く場合）</th></tr>
+      <% for( let item of program.listen ) { %>
+        <tr>
+          <td><%= item.name %></td>
+          <% if( item.cost == 0 ) { %>
+            <td>無料</td>
+          <% } else { %>
+            <td>月額<%= item.cost %>円</td>
+          <% } %>
+        </tr>
+      <% } %>
+    </table>
+  <% } %>
+
+  <p>
+    <a href="/radio/edit/<%= id %>">編集</a>
+    <a href="/radio/year/<%= year %>">一つ前のページに戻る</a>
+    <a href="/radio">一番最初のページに戻る</a>
+  </p>
+</body>
+</html>
