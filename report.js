@@ -164,6 +164,302 @@ let recipe = [
   }
 ];
 
+let years = [2024, 2025, 2026];
+
+let radio = [
+  {
+    id: 1,
+    name: "令和ロマン",
+    boke: "髙比良くるま",
+    tsukkomi: "松井ケムリ",
+    detail: [ {year: 2024, rank: 1} ],
+    programs: [
+      {
+        title: "令和ロマンのご様子",
+        broadcast: "stand.fm",
+        listen: [ {name: "stand.fm", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 2,
+    name: "バッテリィズ",
+    boke: "エース",
+    tsukkomi: "寺家",
+    detail: [ {year: 2024, rank: 2} ],
+    programs: [
+      {
+        title: "バッテリィズのインズバ！",
+        broadcast: "Artistspoken",
+        listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 3,
+    name: "真空ジェシカ",
+    boke: "川北茂澄",
+    tsukkomi: "ガク",
+    detail: [ {year: 2024, rank: 3}, {year: 2025, rank: 4}, {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "真空ジェシカのラジオ父ちゃん",
+        broadcast: "TBSラジオ",
+        listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 4,
+    name: "エバース",
+    boke: "佐々木隆史",
+    tsukkomi: "町田和樹",
+    detail: [ {year: 2024, rank: 4}, {year: 2025, rank: 3} ],
+    programs: [
+      {
+        title: "エバースのモンキー125cc",
+        broadcast: "stand.fm",
+        listen: [ {name: "stand.fm", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 5,
+    name: "ヤーレンズ",
+    boke: "楢原真樹",
+    tsukkomi: "出井隼之介",
+    detail: [ {year: 2024, rank: 5}, {year: 2025, rank: 5}, {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "ヤーレンズのオールナイトニッポン0(ZERO)",
+        broadcast: "ニッポン放送",
+        listen: [ {name: "radiko", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 6,
+    name: "トム・ブラウン",
+    boke: "みちお",
+    tsukkomi: "布川ひろき",
+    detail: [ {year: 2024, rank: 6} ],
+    programs: [
+      {
+        title: "トム・ブラウンのニッポン放送圧縮計画",
+        broadcast: "ニッポン放送",
+        listen: [ {name: "radiko", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 7,
+    name: "ダイタク",
+    boke: "吉本大",
+    tsukkomi: "吉本拓",
+    detail: [ {year: 2024, rank: 7} ],
+    programs: [],
+    tips: ""
+  },
+  {
+    id: 8,
+    name: "マユリカ",
+    boke: "阪本",
+    tsukkomi: "中谷",
+    detail: [ {year: 2024, rank: 7} ],
+    programs: [
+      {
+        title: "マユリカのうなげろりん!!",
+        broadcast: "ラジオ関西",
+        listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 9,
+    name: "ジョックロック",
+    boke: "ゆうじろー",
+    tsukkomi: "福本ユウショウ",
+    detail: [ {year: 2024, rank: 9}, {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "ジョックロックのミッドナイトフットボール",
+        broadcast: "ABCラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 10,
+    name: "ママタルト",
+    boke: "大鶴肥満",
+    tsukkomi: "檜原洋平",
+    detail: [ {year: 2024, rank: 10}, {year: 2025, rank: 9} ],
+    programs: [
+      {
+        title: "ママタルトのラジオ母ちゃん",
+        broadcast: "GERA",
+        listen: [ {name: "GERA", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 11,
+    name: "たくろう",
+    boke: "赤木裕",
+    tsukkomi: "きむらバンド",
+    detail: [ {year: 2025, rank: 1} ],
+    programs: [],
+    tips: ""
+  },
+  {
+    id: 12,
+    name: "ドンデコルテ",
+    boke: "渡辺銀次",
+    tsukkomi: "小橋共作",
+    detail: [ {year: 2025, rank: 2} ],
+    programs: [
+      {
+        title: "ドンデコルテの公式雑談",
+        broadcast: "stand.fm",
+        listen: [ {name: "stand.fm", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 13,
+    name: "豪快キャプテン",
+    boke: "べーやん",
+    tsukkomi: "山下ギャンブルゴリラ",
+    detail: [ {year: 2025, rank: 6}, {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "MBSヤングタウン",
+        broadcast: "MBSラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 14,
+    name: "カナメストーン",
+    boke: "山口誠",
+    tsukkomi: "零士",
+    detail: [ {year: 2025, rank: 7} ],
+    programs: [
+      {
+        title: "カナメストーンのカナメちゃん村",
+        broadcast: "Podcast",
+        listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 15,
+    name: "ヨネダ2000",
+    boke: "誠",
+    tsukkomi: "愛",
+    detail: [ {year: 2025, rank: 8} ],
+    programs: [
+      {
+        title: "ヨネダ2000のUBUGOE",
+        broadcast: "Artistspoken",
+        listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 16,
+    name: "めぞん",
+    boke: "吉野おいなり君",
+    tsukkomi: "原一刻",
+    detail: [ {year: 2025, rank: 10} ],
+    programs: [
+      {
+        title: "めぞんの「ねこ日記」",
+        broadcast: "stand.fm",
+        listen: [ {name: "stand.fm", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 17,
+    name: "しんみ",
+    boke: "永田敬介",
+    tsukkomi: "森本しんたろう",
+    detail: [ {year: 2026, rank: 0} ],
+    programs: [],
+    tips: ""
+  },
+  {
+    id: 18,
+    name: "ダンビラムーチョ",
+    boke: "大原優一",
+    tsukkomi: "原田フニャオ",
+    detail: [ {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "稲村亜美とダンビラムーチョの野球のハナシ",
+        broadcast: "YBSラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 19,
+    name: "ミキ",
+    boke: "亜生",
+    tsukkomi: "昴生",
+    detail: [ {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "ミキの深夜でんぱ!",
+        broadcast: "文化放送",
+        listen: [ {name: "radiko", cost: 0} ]
+      }
+    ],
+    tips: ""
+  },
+  {
+    id: 20,
+    name: "空前メテオ",
+    boke: "茶屋",
+    tsukkomi: "大門正尚",
+    detail: [ {year: 2026, rank: 0} ],
+    programs: [],
+    tips: ""
+  },
+  {
+    id: 21,
+    name: "アインシュタイン",
+    boke: "稲田直樹",
+    tsukkomi: "河井ゆずる",
+    detail: [ {year: 2026, rank: 0} ],
+    programs: [
+      {
+        title: "アインシュタイン・山崎紘菜 Heat&Heart!",
+        broadcast: "文化放送",
+        listen: [ {name: "radiko", cost: 0} ]
+      }
+    ],
+    tips: ""
+  }
+];
+
 let horror = [
   {
     id: 1,
@@ -342,6 +638,50 @@ app.post("/recipe", (req, res) => {
     steps: steps
   } );
   res.redirect('/recipe/manage');
+});
+
+app.get("/radio", (req, res) => {
+  res.render('radio', {data: years} );
+});
+
+app.get("/radio/year/:year", (req, res) => {
+  const year = Number( req.params.year );
+  let found = false;
+  for( let y of years ) {
+    if( y == year ) {
+      found = true;
+    }
+  }
+  if( found == false ) {
+    res.status(404).send("その年のデータはありません");
+  } else {
+    const list = [];
+    let number = 0;
+    for( let row of radio ) {
+      for( let d of row.detail ) {
+        if( d.year == year ) {
+          let pos = 0;
+          for( let item of list ) {
+            if( item.rank < d.rank ) {
+              pos += 1;
+            }
+          }
+          list.splice( pos, 0, {number: number, rank: d.rank, data: row} );
+        }
+      }
+      number += 1;
+    }
+    res.render('radio_year', {year: year, data: list} );
+  }
+});
+
+app.get("/radio/:number", (req, res) => {
+  const number = req.params.number;
+  if( number >= radio.length ) {
+    res.status(404).send("そのコンビはありません");
+  } else {
+    res.render('radio_detail', {id: number, year: req.query.year, data: radio[ number ]} );
+  }
 });
 
 app.get("/horror", (req, res) => {
