@@ -179,8 +179,7 @@ let radio = [
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 2,
@@ -194,23 +193,21 @@ let radio = [
         broadcast: "Artistspoken",
         listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 3,
     name: "真空ジェシカ",
     boke: "川北茂澄",
     tsukkomi: "ガク",
-    detail: [ {year: 2024, rank: 3}, {year: 2025, rank: 4}, {year: 2026, rank: 0} ],
+    detail: [ {year: 2024, rank: 3}, {year: 2025, rank: 4}, {year: 2026, rank: 2} ],
     programs: [
       {
         title: "真空ジェシカのラジオ父ちゃん",
         broadcast: "TBSラジオ",
         listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 4,
@@ -224,23 +221,21 @@ let radio = [
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 5,
     name: "ヤーレンズ",
     boke: "楢原真樹",
     tsukkomi: "出井隼之介",
-    detail: [ {year: 2024, rank: 5}, {year: 2025, rank: 5}, {year: 2026, rank: 0} ],
+    detail: [ {year: 2024, rank: 5}, {year: 2025, rank: 5}, {year: 2026, rank: 5} ],
     programs: [
       {
         title: "ヤーレンズのオールナイトニッポン0(ZERO)",
         broadcast: "ニッポン放送",
         listen: [ {name: "radiko", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 6,
@@ -254,8 +249,7 @@ let radio = [
         broadcast: "ニッポン放送",
         listen: [ {name: "radiko", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 7,
@@ -263,8 +257,7 @@ let radio = [
     boke: "吉本大",
     tsukkomi: "吉本拓",
     detail: [ {year: 2024, rank: 7} ],
-    programs: [],
-    tips: ""
+    programs: []
   },
   {
     id: 8,
@@ -278,23 +271,21 @@ let radio = [
         broadcast: "ラジオ関西",
         listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 9,
     name: "ジョックロック",
     boke: "ゆうじろー",
     tsukkomi: "福本ユウショウ",
-    detail: [ {year: 2024, rank: 9}, {year: 2026, rank: 0} ],
+    detail: [ {year: 2024, rank: 9}, {year: 2026, rank: 9} ],
     programs: [
       {
         title: "ジョックロックのミッドナイトフットボール",
         broadcast: "ABCラジオ",
         listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 10,
@@ -308,8 +299,7 @@ let radio = [
         broadcast: "GERA",
         listen: [ {name: "GERA", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 11,
@@ -317,8 +307,7 @@ let radio = [
     boke: "赤木裕",
     tsukkomi: "きむらバンド",
     detail: [ {year: 2025, rank: 1} ],
-    programs: [],
-    tips: ""
+    programs: []
   },
   {
     id: 12,
@@ -332,23 +321,21 @@ let radio = [
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 13,
     name: "豪快キャプテン",
     boke: "べーやん",
     tsukkomi: "山下ギャンブルゴリラ",
-    detail: [ {year: 2025, rank: 6}, {year: 2026, rank: 0} ],
+    detail: [ {year: 2025, rank: 6}, {year: 2026, rank: 1} ],
     programs: [
       {
         title: "MBSヤングタウン",
         broadcast: "MBSラジオ",
         listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 14,
@@ -362,8 +349,7 @@ let radio = [
         broadcast: "Podcast",
         listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 15,
@@ -377,8 +363,7 @@ let radio = [
         broadcast: "Artistspoken",
         listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 16,
@@ -392,71 +377,73 @@ let radio = [
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 17,
     name: "しんみ",
     boke: "永田敬介",
     tsukkomi: "森本しんたろう",
-    detail: [ {year: 2026, rank: 0} ],
-    programs: [],
-    tips: ""
+    detail: [ {year: 2026, rank: 10} ],
+    programs: []
   },
   {
     id: 18,
     name: "ダンビラムーチョ",
     boke: "大原優一",
     tsukkomi: "原田フニャオ",
-    detail: [ {year: 2026, rank: 0} ],
+    detail: [ {year: 2026, rank: 8} ],
     programs: [
       {
         title: "稲村亜美とダンビラムーチョの野球のハナシ",
         broadcast: "YBSラジオ",
         listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 19,
     name: "ミキ",
     boke: "亜生",
     tsukkomi: "昴生",
-    detail: [ {year: 2026, rank: 0} ],
+    detail: [ {year: 2026, rank: 6} ],
     programs: [
       {
         title: "ミキの深夜でんぱ!",
         broadcast: "文化放送",
         listen: [ {name: "radiko", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
   },
   {
     id: 20,
     name: "空前メテオ",
     boke: "茶屋",
     tsukkomi: "大門正尚",
-    detail: [ {year: 2026, rank: 0} ],
-    programs: [],
-    tips: ""
+    detail: [ {year: 2026, rank: 7} ],
+    programs: []
   },
   {
     id: 21,
     name: "アインシュタイン",
     boke: "稲田直樹",
     tsukkomi: "河井ゆずる",
-    detail: [ {year: 2026, rank: 0} ],
+    detail: [ {year: 2026, rank: 4} ],
     programs: [
       {
         title: "アインシュタイン・山崎紘菜 Heat&Heart!",
         broadcast: "文化放送",
         listen: [ {name: "radiko", cost: 0} ]
       }
-    ],
-    tips: ""
+    ]
+  },
+  {
+    id: 22,
+    name: "ちゃんぴおんず",
+    boke: "大ちゃん",
+    tsukkomi: "日本一おもしろい大崎",
+    detail: [ {year: 2026, rank: 3} ],
+    programs: []
   }
 ];
 
@@ -814,8 +801,7 @@ app.post("/radio/year/:year", (req, res) => {
         boke: req.body.boke,
         tsukkomi: req.body.tsukkomi,
         detail: [ {year: year, rank: Number( req.body.rank )} ],
-        programs: [],
-        tips: req.body.tips
+        programs: []
       } );
     }
     res.redirect('/radio/year/' + year + '/manage');
@@ -860,7 +846,6 @@ app.post("/radio/update/:number", (req, res) => {
     radio[ number ].name = req.body.name;
     radio[ number ].boke = req.body.boke;
     radio[ number ].tsukkomi = req.body.tsukkomi;
-    radio[ number ].tips = req.body.tips;
     res.redirect('/radio/edit/' + number + '?year=' + req.body.year);
   }
 });
