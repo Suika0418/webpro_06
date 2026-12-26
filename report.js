@@ -178,6 +178,11 @@ let radio = [
         title: "令和ロマンのご様子",
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "令和ロマンのUBUGOE",
+        broadcast: "Artistspoken",
+        listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
       }
     ]
   },
@@ -192,6 +197,16 @@ let radio = [
         title: "バッテリィズのインズバ！",
         broadcast: "Artistspoken",
         listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
+      },
+      {
+        title: "バッテリィズの東京ブルペン",
+        broadcast: "ニッポン放送",
+        listen: [ {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "ビスケットブラザーズ × バッテリィズの金曜がっちゃんこ",
+        broadcast: "ABCラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385}, {name: "Apple Podcasts", cost: 0} ]
       }
     ]
   },
@@ -206,6 +221,11 @@ let radio = [
         title: "真空ジェシカのラジオ父ちゃん",
         broadcast: "TBSラジオ",
         listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "真空ジェシカのギガラジオ",
+        broadcast: "YouTube",
+        listen: [ {name: "YouTube", cost: 0} ]
       }
     ]
   },
@@ -220,6 +240,16 @@ let radio = [
         title: "エバースのモンキー125cc",
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0} ]
+      },
+      {
+        title: "エバースの野茂ラヂ雄",
+        broadcast: "Artistspoken",
+        listen: [ {name: "Artistspoken（個別会員）", cost: 550}, {name: "Artistspoken（プレミアム会員）", cost: 1200} ]
+      },
+      {
+        title: "GURU GURU!（木曜日）",
+        broadcast: "J-WAVE",
+        listen: [ {name: "radiko", cost: 0} ]
       }
     ]
   },
@@ -234,6 +264,21 @@ let radio = [
         title: "ヤーレンズのオールナイトニッポン0(ZERO)",
         broadcast: "ニッポン放送",
         listen: [ {name: "radiko", cost: 0} ]
+      },
+      {
+        title: "ツギハギ月曜日〜ヤーレンズのダダダ団!〜",
+        broadcast: "ABCラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "ヤーレンズの一生ボケても怒られないサッカーの話",
+        broadcast: "Podcast",
+        listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "パンサー向井の＃ふらっと（隔週木曜日）",
+        broadcast: "TBSラジオ",
+        listen: [ {name: "radiko", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
     ]
   },
@@ -248,6 +293,11 @@ let radio = [
         title: "トム・ブラウンのニッポン放送圧縮計画",
         broadcast: "ニッポン放送",
         listen: [ {name: "radiko", cost: 0}, {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "アッパレやってまーす!（土曜日・隔週）",
+        broadcast: "MBSラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
       }
     ]
   },
@@ -298,6 +348,11 @@ let radio = [
         title: "ママタルトのラジオ母ちゃん",
         broadcast: "GERA",
         listen: [ {name: "GERA", cost: 0} ]
+      },
+      {
+        title: "ママタルトの地球ディッシュカバリー〜東京外大の先生と一緒〜",
+        broadcast: "TBSラジオ",
+        listen: [ {name: "Spotify", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
     ]
   },
@@ -307,7 +362,13 @@ let radio = [
     boke: "赤木裕",
     tsukkomi: "きむらバンド",
     detail: [ {year: 2025, rank: 1} ],
-    programs: []
+    programs: [
+      {
+        title: "東京のたくろう",
+        broadcast: "stand.fm",
+        listen: [ {name: "stand.fm", cost: 0} ]
+      }
+    ]
   },
   {
     id: 12,
@@ -320,6 +381,16 @@ let radio = [
         title: "ドンデコルテの公式雑談",
         broadcast: "stand.fm",
         listen: [ {name: "stand.fm", cost: 0} ]
+      },
+      {
+        title: "素敵じゃないか × ドンデコルテの月曜がっちゃんこ",
+        broadcast: "ABCラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385}, {name: "Apple Podcasts", cost: 0} ]
+      },
+      {
+        title: "REQ JAM（水曜日）",
+        broadcast: "JFN",
+        listen: [ {name: "Apple Podcasts", cost: 0} ]
       }
     ]
   },
@@ -412,6 +483,11 @@ let radio = [
         title: "ミキの深夜でんぱ!",
         broadcast: "文化放送",
         listen: [ {name: "radiko", cost: 0} ]
+      },
+      {
+        title: "ミキの兄弟でんぱ!",
+        broadcast: "KBS京都ラジオ",
+        listen: [ {name: "radikoプレミアム（エリアフリー）", cost: 385} ]
       }
     ]
   },
@@ -433,7 +509,7 @@ let radio = [
       {
         title: "アインシュタイン・山崎紘菜 Heat&Heart!",
         broadcast: "文化放送",
-        listen: [ {name: "radiko", cost: 0} ]
+        listen: [ {name: "radiko", cost: 0}, {name: "Apple Podcasts", cost: 0} ]
       }
     ]
   },

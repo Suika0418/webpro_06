@@ -7,6 +7,7 @@
 <body>
   <h2><%= year %>年のファイナリストの編集</h2>
   <p>コンビを削除すると，そのコンビから<%= year %>年の記録が消えます．他の年に出ていなければ，コンビのデータごと消えます．</p>
+  <p>コンビ名を押すと，コンビの情報とラジオ番組を編集できます．</p>
   <table>
     <tr><th>最終順位</th><th>コンビ名</th><th>削除</th></tr>
     <% for( let row of data ) { %>
@@ -16,7 +17,7 @@
         <% } else { %>
           <td><%= row.rank %>位</td>
         <% } %>
-        <td><%= row.data.name %></td>
+        <td><a href="/radio/edit/<%= row.number %>?year=<%= year %>"><%= row.data.name %></a></td>
         <td><a href="/radio/year/<%= year %>/delete/<%= row.number %>">削除</a></td>
       </tr>
     <% } %>

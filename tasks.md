@@ -8,20 +8,20 @@ GithubのProjectよりも細かい単位で管理できるメリットがある�
 詳しい書式はこのページのソースコードを参照すること．
 ※絵文字はGithub拡張なので，Github上で確認すること
 
-- [ ] 開発者向けドキュメントの作業
+- [x] 開発者向けドキュメントの作業
   - [x] 対象とするシステムの決定 :thinking:
   - [x] データ構造の決定 :thinking:
   - [x] ページ構造の検討 :thinking:
   - [x] ページ遷移の検討 :thinking:
-  - [ ] HTTPメソッドとリソース名の決定
+  - [x] HTTPメソッドとリソース名の決定
   - [x] ページ遷移図の作成 :writing_hand:
-  - [ ] ページ構造の決定
-  - [ ] ドキュメントの構成の検討 :thinking:
-  - [ ] 概要 :writing_hand:
-  - [ ] HTTPメソッドとリソース名一覧 :writing_hand:
-  - [ ] データ構造 :writing_hand:
-  - [ ] リソース名ごとの機能の詳細 :writing_hand:
-- [ ] システムの制作
+  - [x] ページ構造の決定
+  - [x] ドキュメントの構成の検討 :thinking:
+  - [x] 概要 :writing_hand:
+  - [x] HTTPメソッドとリソース名一覧 :writing_hand:
+  - [x] データ構造 :writing_hand:
+  - [x] リソース名ごとの機能の詳細 :writing_hand:
+- [x] システムの制作
   - [ ] レシピシステムの作成
     - [ ] 一覧表示機能の追加
     - [ ] 詳細表示機能の追加
